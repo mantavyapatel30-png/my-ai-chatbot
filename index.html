@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#0b0f19;color:#fff;
+ font-family:Arial,sans-serif;height:100dvh;
+ display:flex;flex-direction:column
+}
+header{
+ padding:18px;background:#111827;
+ border-bottom:1px solid #263247;
+ display:flex;align-items:center;gap:12px
+}
+.logo{
+ width:42px;height:42px;border-radius:14px;
+ background:linear-gradient(135deg,#6366f1,#06b6d4);
+ display:grid;place-items:center;font-weight:bold;font-size:20px
+}
+header h2{margin:0;font-size:19px}
+header small{color:#9ca3af}
+#chat{
+ flex:1;overflow:auto;padding:20px;
+ display:flex;flex-direction:column;gap:14px
+}
+.msg{
+ padding:13px 16px;border-radius:18px;
+ max-width:85%;line-height:1.5;white-space:pre-wrap
+}
+.bot{background:#172033;align-self:flex-start}
+.user{background:#4f46e5;align-self:flex-end}
+.welcome{margin:auto;text-align:center;color:#cbd5e1}
+.welcome h1{font-size:30px}
+footer{padding:12px;background:#111827}
+form{display:flex;gap:8px}
+input{
+ flex:1;min-width:0;background:#1e293b;color:white;
+ border:1px solid #334155;border-radius:24px;
+ padding:14px;font-size:16px;outline:none
+}
+button{
+ border:none;border-radius:50%;width:48px;height:48px;
+ background:#6366f1;color:white;font-size:20px
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">N</div>
+<div>
+<h2>NOVA AI</h2>
+<small>Your personal AI assistant</small>
+</div>
+</header>
+<div id="chat">
+<div class="welcome">
+<h1>Hello, I'm NOVA ✦</h1>
+<p>I'm your personal AI assistant.</p>
+<p>Let's start a conversation.</p>
+</div>
+</div>
+<footer>
+<form id="form">
+<input id="input" placeholder="Message NOVA..." autocomplete="off">
+<button type="submit">↑</button>
+</form>
+</footer>
+<script>
+const chat=document.getElementById("chat");
+const form=document.getElementById("form");
+const input=document.getElementById("input");
+
+function addMessage(text,type){
+ const div=document.createElement("div");
+ div.className="msg "+type;
+ div.textContent=text;
+ chat.appendChild(div);
+ chat.scrollTop=chat.scrollHeight;
+}
+
+form.addEventListener("submit",function(e){
+ e.preventDefault();
+ const text=input.value.trim();
+ if(!text)return;
+ document.querySelector(".welcome")?.remove();
+ addMessage(text,"user");
+ input.value="";
+ addMessage("I'm currently being built! My AI brain will be connected soon. ✦","bot");
+});
+</script>
+</body>
+</html>
